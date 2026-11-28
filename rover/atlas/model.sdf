@@ -38,6 +38,72 @@
         </material>
       </visual>
     </link>
+    <link name="livox_mid360s_link">
+      <pose relative_to="base_link">0 0 0.20 0 0 0</pose>
+      <inertial>
+        <mass>0.265</mass>
+        <inertia>
+          <ixx>0.000172</ixx>
+          <iyy>0.000172</iyy>
+          <izz>0.000187</izz>
+        </inertia>
+      </inertial>
+      <collision name="livox_mid360s_collision">
+        <geometry>
+          <box>
+            <size>0.065 0.065 0.060</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="livox_mid360s_visual">
+        <geometry>
+          <box>
+            <size>0.065 0.065 0.060</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.18 0.18 0.18 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="livox_mid360s" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>true</visualize>
+        <topic>/rover/lidar/points</topic>
+        <gz_frame_id>livox_mid360s_link</gz_frame_id>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265359</min_angle>
+              <max_angle>3.14159265359</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>40</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.12217304764</min_angle>
+              <max_angle>0.90757121104</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>70.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.02</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </link>
+    <joint name="livox_mid360s_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>livox_mid360s_link</child>
+    </joint>
     <link name="front_left_wheel">
       <pose relative_to="base_link">0.308 0.248 -0.12 0 0 0</pose>
       <inertial>
