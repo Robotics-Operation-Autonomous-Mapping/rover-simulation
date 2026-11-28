@@ -140,6 +140,17 @@ Add the following `<sensor>` blocks inside the appropriate link element (e.g., y
 
 Open a terminal and start the Gazebo Sim environment with your SDF file path (the `-r` flag forces physics simulation to run immediately on start):
 
+Load:
+```bash
+ros2 launch ros_gz_sim gz_sim.launch.py gz_args:="/home/christopehr/rover-simulation/worlds/road.sdf -r"
+```
+Then spawn the rover in a new terminal with:
+```bash
+ros2 run ros_gz_sim create -file /home/christopehr/rover-simulation/rover/atlas/model.sdf -name roam_rover -z 0.5
+```
+we added `-z 0.5` so it pushes the rover slightly above the map
+
+
 ```bash
 ros2 launch ros_gz_sim gz_sim.launch.py gz_args:="<path_to_sdf_file> -r"
 ```
@@ -164,19 +175,32 @@ Open a **third terminal** to confirm that the sensor data streams are flowing na
    ```bash
    ros2 topic list
    ```
-   *(Verify that `/lidar_points` and `/imu` are displayed).*
 
-2. **Verify live IMU data stream:**
-   ```bash
-   ros2 topic echo /imu
-   ```
+**List active Gazebo topics:**
+    ```Bash
+    gz topic -l
+    ```
 
-3. **Verify live PointCloud data stream:**
-   ```bash
-   ros2 topic echo /lidar_points
-   ```
+    **Check lidar publish frequency (~10 Hz):***
+    ```Bash
+    gz hz -t /rover/lidar/points/points
+    ```
 
-4. **Inspect Gazebo internal topics directly (optional):**
-   ```bash
-   gz topic -e -t /lidar_points
-   ```
+    **Echo lidar point cloud output (sample first 40 lines):**
+    ```Bash
+    gz topic -e -t /rover/lidar/points/points | head -n 40
+    ```
+
+    **Echo rover odometry:**
+    ```Bash
+
+    gz topic -e -t /rover/ground_truth/odometry
+    ```
+
+    **Inspect ROS 2 bridged topics (if using ros_gz_bridge):**
+    ```Bash
+
+    ros2 topic list
+    ros2 topic echo /rover/lidar/points --once
+    ```
+   
