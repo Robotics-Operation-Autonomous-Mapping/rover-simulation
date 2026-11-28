@@ -171,36 +171,35 @@ ros2 run ros_gz_bridge parameter_bridge \
 
 Open a **third terminal** to confirm that the sensor data streams are flowing natively into ROS 2:
 
-1. **List all active topics:**
+1. List all active topics (not necessary):
    ```bash
    ros2 topic list
    ```
 
-**List active Gazebo topics:**
-    ```Bash
-    gz topic -l
-    ```
+2. List active Gazebo topics (not necessary):
+   ```bash
+    gz topic -I
+   ```
 
-    **Check lidar publish frequency (~10 Hz):***
-    ```Bash
+3. Check lidar publish frequency (~10 Hz):
+    ```
     gz hz -t /rover/lidar/points/points
     ```
 
-    **Echo lidar point cloud output (sample first 40 lines):**
-    ```Bash
+3. Echo lidar point cloud output (sample first 40 lines):
+    ```
     gz topic -e -t /rover/lidar/points/points | head -n 40
     ```
-
-    **Echo rover odometry:**
-    ```Bash
-
-    gz topic -e -t /rover/ground_truth/odometry
+4. Echo rover odometry:
     ```
+    gz topic -e -t /rover/ground_truth/odometry
+   ```
 
-    **Inspect ROS 2 bridged topics (if using ros_gz_bridge):**
-    ```Bash
-
+6. Inspect ROS 2 bridged topics (if using ros_gz_bridge):**
+    ```
     ros2 topic list
+    ```
+    ```
     ros2 topic echo /rover/lidar/points --once
     ```
    
