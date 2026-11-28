@@ -1,0 +1,70 @@
+<link name="housing">
+  <inertial>
+    <mass>0.02</mass>
+    <inertia>
+      <ixx>0.000001</ixx>
+      <iyy>0.000001</iyy>
+      <izz>0.0000013</izz>
+    </inertia>
+  </inertial>
+  <collision name="housing">
+    <geometry>
+      <box>
+        <size>0.02 0.02 0.01</size>
+      </box>
+    </geometry>
+  </collision>
+  <sensor name="sensor" type="imu">
+    <always_on />
+    <update_rate />
+    <topic />
+    <imu>
+      <angular_velocity>
+        <x>
+          <noise type="gaussian_quantized">
+            <mean />
+            <stddev />
+            <precision>0.001953125</precision>
+          </noise>
+        </x>
+        <y>
+          <noise type="gaussian_quantized">
+            <mean />
+            <stddev />
+            <precision>0.001953125</precision>
+          </noise>
+        </y>
+        <z>
+          <noise type="gaussian_quantized">
+            <mean />
+            <stddev />
+            <precision>0.001953125</precision>
+          </noise>
+        </z>
+      </angular_velocity>
+      <linear_acceleration>
+        <x>
+          <noise type="gaussian_quantized">
+            <mean />
+            <stddev />
+            <precision>0.00390625</precision>
+          </noise>
+        </x>
+        <y>
+          <noise type="gaussian_quantized">
+            <mean />
+            <stddev />
+            <precision>0.00390625</precision>
+          </noise>
+        </y>
+        <z>
+          <noise type="gaussian_quantized">
+            <mean />
+            <stddev />
+            <precision>0.00390625</precision>
+          </noise>
+        </z>
+      </linear_acceleration>
+    </imu>
+  </sensor>
+</link>
